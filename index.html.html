@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2ea">
+<title>Ivy Li · 个人主页</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<style>
+  :root{
+    --bg:#f7f2ea;
+    --card:#fffdf9;
+    --line:#ece2d5;
+    --ink:#3d352e;
+    --ink-2:#6d6257;
+    --ink-3:#9b8f82;
+    --accent:#b08968;
+    --accent-soft:#f1e3d4;
+  }
+
+  *{box-sizing:border-box;}
+
+  html{-webkit-text-size-adjust:100%;}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    background-image:radial-gradient(120% 80% at 50% -10%, #fdf9f2 0%, rgba(253,249,242,0) 60%);
+    color:var(--ink);
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-weight:300;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:660px;
+    margin:0 auto;
+    padding:64px 26px 44px;
+  }
+
+  /* ===== 头部 ===== */
+  .hero{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    padding-bottom:52px;
+  }
+
+  .avatar{
+    width:118px;
+    height:118px;
+    flex:0 0 auto;
+    border-radius:50%;
+    overflow:hidden;
+    box-shadow:0 10px 26px rgba(150,124,98,.18);
+    animation:rise .7s ease both;
+  }
+  .avatar svg{display:block;width:100%;height:100%;}
+
+  h1{
+    margin:22px 0 0;
+    font-family:"Noto Serif SC",Georgia,"Songti SC",serif;
+    font-weight:500;
+    font-size:28px;
+    letter-spacing:.06em;
+    color:var(--ink);
+    animation:rise .7s .08s ease both;
+  }
+
+  .intro{
+    position:relative;
+    margin:16px 0 0;
+    padding:0 22px;
+    font-family:"Noto Serif SC",Georgia,"Songti SC",serif;
+    font-weight:400;
+    font-size:16px;
+    letter-spacing:.22em;
+    color:var(--ink-2);
+    animation:rise .7s .16s ease both;
+  }
+  .intro::before,
+  .intro::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    width:14px;
+    height:1px;
+    background:var(--accent);
+    opacity:.55;
+  }
+  .intro::before{left:0;}
+  .intro::after{right:0;}
+
+  /* ===== 区块标题 ===== */
+  .sec-head{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:0 0 18px;
+  }
+  .sec-head h2{
+    margin:0;
+    font-family:"Noto Serif SC",Georgia,"Songti SC",serif;
+    font-weight:500;
+    font-size:14px;
+    letter-spacing:.3em;
+    color:var(--ink-3);
+    white-space:nowrap;
+  }
+  .sec-head i{
+    flex:1 1 auto;
+    height:1px;
+    background:var(--line);
+    display:block;
+  }
+
+  /* ===== 作品卡片 ===== */
+  .works{padding-bottom:50px;}
+
+  .cards{
+    display:grid;
+    gap:14px;
+  }
+
+  .card{
+    position:relative;
+    display:block;
+    padding:22px 22px 20px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    text-decoration:none;
+    transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    animation:rise .7s ease both;
+    animation-delay:.22s;
+  }
+  .card:nth-child(2){animation-delay:.3s;}
+  .card:nth-child(3){animation-delay:.38s;}
+
+  .card:hover{
+    transform:translateY(-3px);
+    border-color:#e0cfb9;
+    box-shadow:0 14px 30px rgba(150,124,98,.13);
+  }
+
+  .card-top{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:6px;
+  }
+  .card-top .no{
+    font-family:"Noto Serif SC",Georgia,serif;
+    font-size:12px;
+    letter-spacing:.16em;
+    color:var(--accent);
+  }
+  .card-top .year{
+    font-size:11px;
+    letter-spacing:.14em;
+    color:var(--ink-3);
+  }
+
+  .card h3{
+    margin:0 0 6px;
+    font-family:"Noto Serif SC",Georgia,"Songti SC",serif;
+    font-weight:500;
+    font-size:18px;
+    letter-spacing:.02em;
+    color:var(--ink);
+  }
+
+  .card p{
+    margin:0;
+    font-size:13.5px;
+    color:var(--ink-2);
+    line-height:1.7;
+  }
+
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-top:14px;
+  }
+  .tags span{
+    padding:3px 10px;
+    font-size:11.5px;
+    letter-spacing:.06em;
+    color:#8a7259;
+    background:var(--accent-soft);
+    border-radius:999px;
+  }
+
+  /* ===== 联系 ===== */
+  .contact{
+    padding:26px 22px 24px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    text-align:center;
+  }
+  .contact .label{
+    margin:0 0 4px;
+    font-family:"Noto Serif SC",Georgia,serif;
+    font-size:12px;
+    letter-spacing:.3em;
+    color:var(--ink-3);
+  }
+  .contact .mail{
+    display:inline-block;
+    margin:4px 0 16px;
+    font-size:17px;
+    letter-spacing:.02em;
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid #e2d3c0;
+    padding-bottom:2px;
+    transition:color .2s ease, border-color .2s ease;
+    word-break:break-all;
+  }
+  .contact .mail:hover{color:var(--accent);border-color:var(--accent);}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    padding:10px 22px;
+    font-family:inherit;
+    font-size:13px;
+    letter-spacing:.14em;
+    color:#fffdf8;
+    background:var(--accent);
+    border:none;
+    border-radius:999px;
+    cursor:pointer;
+    transition:background .2s ease, transform .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:hover{background:#a1795a;}
+  .btn:active{transform:scale(.97);}
+  .btn.done{background:#8f9b84;}
+
+  footer{
+    margin-top:40px;
+    text-align:center;
+    font-size:11.5px;
+    letter-spacing:.16em;
+    color:var(--ink-3);
+  }
+
+  @keyframes rise{
+    from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:none;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+
+  /* ===== 手机端 ===== */
+  @media (max-width:520px){
+    .wrap{padding:44px 18px 34px;}
+    .avatar{width:100px;height:100px;}
+    h1{font-size:25px;margin-top:18px;}
+    .intro{font-size:15px;letter-spacing:.18em;padding:0 20px;}
+    .hero{padding-bottom:42px;}
+    .works{padding-bottom:40px;}
+    .card{padding:20px 18px 18px;border-radius:14px;}
+    .card h3{font-size:17px;}
+    .card p{font-size:13px;}
+    .contact{padding:24px 18px 22px;border-radius:14px;}
+    .contact .mail{font-size:15.5px;}
+    footer{margin-top:32px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ===== 头部：兔子头像 + 名字 + 一句介绍 ===== -->
+  <header class="hero">
+    <div class="avatar">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="卡通兔子头像">
+        <defs>
+          <clipPath id="avClip"><circle cx="60" cy="60" r="58"/></clipPath>
+        </defs>
+
+        <circle cx="60" cy="60" r="58" fill="#f4e8da"/>
+
+        <g clip-path="url(#avClip)">
+          <!-- 左耳 -->
+          <ellipse cx="46" cy="32" rx="9" ry="24" transform="rotate(-12 46 32)"
+                   fill="#fffaf4" stroke="#e3d0bc" stroke-width="1.6"/>
+          <ellipse cx="46" cy="34" rx="4" ry="15" transform="rotate(-12 46 34)" fill="#f2c9bd"/>
+
+          <!-- 右耳 -->
+          <ellipse cx="74" cy="32" rx="9" ry="24" transform="rotate(12 74 32)"
+                   fill="#fffaf4" stroke="#e3d0bc" stroke-width="1.6"/>
+          <ellipse cx="74" cy="34" rx="4" ry="15" transform="rotate(12 74 34)" fill="#f2c9bd"/>
+
+          <!-- 头 -->
+          <circle cx="60" cy="77" r="31" fill="#fffaf4" stroke="#e3d0bc" stroke-width="1.6"/>
+
+          <!-- 腮红 -->
+          <ellipse cx="43" cy="86" rx="5" ry="3.4" fill="#f4c9bf" opacity="0.85"/>
+          <ellipse cx="77" cy="86" rx="5" ry="3.4" fill="#f4c9bf" opacity="0.85"/>
+
+          <!-- 眼睛 -->
+          <ellipse cx="50" cy="75" rx="2.6" ry="3.2" fill="#5c4a3c"/>
+          <ellipse cx="70" cy="75" rx="2.6" ry="3.2" fill="#5c4a3c"/>
+
+          <!-- 鼻子 -->
+          <path d="M57.4 82 h5.2 l-2.6 2.6 z" fill="#e29f92"/>
+
+          <!-- 嘴 -->
+          <path d="M60 84.4 q-3.6 4.4 -7 1" fill="none" stroke="#5c4a3c"
+                stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M60 84.4 q3.6 4.4 7 1" fill="none" stroke="#5c4a3c"
+                stroke-width="1.4" stroke-linecap="round"/>
+        </g>
+
+        <circle cx="60" cy="60" r="58" fill="none" stroke="#e6d7c6" stroke-width="1.6"/>
+      </svg>
+    </div>
+
+    <h1>Ivy Li</h1>
+    <p class="intro">不规律自学</p>
+  </header>
+
+  <!-- ===== 作品 ===== -->
+  <section class="works">
+    <div class="sec-head"><h2>作品</h2><i></i></div>
+
+    <div class="cards">
+
+      <a class="card" href="#" aria-label="视觉小实验">
+        <div class="card-top">
+          <span class="no">01</span>
+          <span class="year">视觉</span>
+        </div>
+        <h3>视觉小实验</h3>
+        <p>配色、字体和排版的自学练习，攒了一堆用不上但很开心的稿子。</p>
+        <div class="tags"><span>设计练习</span><span>排版</span></div>
+      </a>
+
+      <a class="card" href="#" aria-label="自学笔记">
+        <div class="card-top">
+          <span class="no">02</span>
+          <span class="year">笔记</span>
+        </div>
+        <h3>自学笔记</h3>
+        <p>把零散看到的东西整理成能用的结构，顺便治一治自己的记性。</p>
+        <div class="tags"><span>知识整理</span><span>写作</span></div>
+      </a>
+
+      <a class="card" href="#" aria-label="小工具">
+        <div class="card-top">
+          <span class="no">03</span>
+          <span class="year">代码</span>
+        </div>
+        <h3>小工具</h3>
+        <p>边查边做出来的小页面和脚本，解决一些只有我会遇到的小麻烦。</p>
+        <div class="tags"><span>边学边做</span><span>前端</span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ===== 联系 ===== -->
+  <section class="contact">
+    <p class="label">联系</p>
+    <a class="mail" href="mailto:ivyli0784@gmail.com">ivyli0784@gmail.com</a>
+    <div>
+      <button class="btn" id="copyBtn" type="button" data-mail="ivyli0784@gmail.com">复制邮箱</button>
+    </div>
+  </section>
+
+  <footer>© 2026 Ivy Li</footer>
+
+</div>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copyBtn');
+    if (!btn) return;
+    var mail = btn.getAttribute('data-mail');
+    var timer = null;
+
+    function flash(text, cls) {
+      btn.textContent = text;
+      btn.classList.add(cls);
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        btn.textContent = '复制邮箱';
+        btn.classList.remove(cls);
+      }, 1800);
+    }
+
+    function fallbackCopy() {
+      var ta = document.createElement('textarea');
+      ta.value = mail;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      flash(ok ? '已复制' : '请长按邮箱复制', ok ? 'done' : '');
+    }
+
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(mail).then(function () {
+          flash('已复制', 'done');
+        }).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
